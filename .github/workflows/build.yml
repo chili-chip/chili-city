@@ -57,12 +57,6 @@ jobs:
             cmake-args: -D32BLIT_DIR=$GITHUB_WORKSPACE/32blit-sdk -DPICO_SDK_PATH=$GITHUB_WORKSPACE/pico-sdk -DPICO_BOARD=chilichip_vgc -DPICO_PLATFORM=rp2350-arm-s -DCMAKE_TOOLCHAIN_FILE=$GITHUB_WORKSPACE/32blit-sdk/pico2.toolchain -DBLIT_EXECUTABLE_PICO_BLIT=1
             apt-packages: gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib python3-setuptools
 
-          - os: macos-latest
-            name: macOS
-            release-suffix: MACOS
-            cmake-args: -D32BLIT_DIR=$GITHUB_WORKSPACE/32blit-sdk
-            brew-packages: sdl2 sdl2_image sdl2_net pipx
-
           - os: windows-latest
             name: Visual Studio
             release-suffix: WIN64
@@ -109,13 +103,6 @@ jobs:
         run: |
           sudo apt update && sudo apt install ${{matrix.apt-packages}}
           pip3 install 32blit "bitstring<5"
-
-      - name: Install macOS deps
-        if: runner.os == 'macOS'
-        run: |
-          brew install ${{matrix.brew-packages}}
-          pipx install 32blit
-          pipx inject --force 32blit "bitstring<5"
 
       - name: Install Windows deps
         if: runner.os == 'Windows'
